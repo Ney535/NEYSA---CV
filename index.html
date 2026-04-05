@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Neysa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    /* Transisi halus saat konten berganti */
+    #content {
+      transition: all 0.4s ease;
+    }
+    .nav-active {
+      color: #2563eb !important; /* Blue-600 */
+      border-bottom: 2px solid #2563eb;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+
+  <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="text-2xl font-black text-blue-600 tracking-tighter">NEYSA</div>
+      
+      <nav>
+        <ul class="flex space-x-8 text-xs font-bold uppercase tracking-widest text-slate-500">
+          <li data-page="home.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300 nav-active">Home</li>
+          <li data-page="about.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">About</li>
+          <li data-page="skills.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">Skills</li>
+          <li data-page="experience.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">Experience</li>
+          <li data-page="github.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">Portfolio</li>
+          <li data-page="education.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">Education</li>
+          <li data-page="certificate.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">Certificates</li>
+          <li data-page="contact.html" class="nav-item cursor-pointer hover:text-blue-600 transition-all duration-300">Contact</li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-16">
+    <div id="content" class="min-h-[50vh]">
+      </div>
+  </main>
+
+  <footer class="text-center py-10 text-slate-400 text-sm">
+    &copy; 2026 Neysa Portfolio. All rights reserved.
+  </footer>
+
+  <script>
+    $(document).ready(function () {
+      function loadPage(page) {
+        $("#content").fadeOut(200, function() {
+          $(this).load(page, function (response, status, xhr) {
+            if (status == "error") {
+              $(this).html(`
+                <div class="text-center py-20">
+                  <h2 class="text-3xl font-bold text-red-500 mb-2">Error 404</h2>
+                  <p class="text-slate-500">Halaman <b>${page}</b> belum dibuat atau tidak ditemukan.</p>
+                </div>
+              `);
+            }
+            $(this).fadeIn(300);
+          });
+        });
+      }
+
+      // Load halaman pertama kali
+      loadPage("home.html");
+
+      // Logika Navigasi
+      $(".nav-item").click(function () {
+        $(".nav-item").removeClass("nav-active");
+        $(this).addClass("nav-active");
+        
+        let page = $(this).data("page");
+        loadPage(page);
+      });
+    });
+  </script>
+</body>
+</html>
